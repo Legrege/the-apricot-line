@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Apricot Line · June's keepsakes</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f6f1e7; color: #24281e; font: 1.05rem/1.5 "Segoe UI", sans-serif }
+main { max-width: 760px; margin: auto; padding: clamp(24px, 6vw, 65px) 24px }
+h1,h2 { font-family: "Baskervville", Georgia, serif; font-weight: normal; line-height: 1.06 }
+h1 { font-size: clamp(3.2rem, 9vw, 6.4rem); margin: 0 0 .2em; letter-spacing: -.05em }
+h2 { font-size: 2rem; margin: 0 0 15px }
+.intro { max-width: 47ch; margin: 1rem 0 2.2rem }
+.keepsakes { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 18px }
+article { padding: 25px; border: 1px solid #b99070; border-radius: 4px; background: #f4e3c9 }
+article.ticket { border-color: #8393a5; background: #dce5eb }
+button { display: block; font: inherit; margin: 7px 0; padding: 6px 0; color: #283428; text-decoration: underline; border: 0; background: none; cursor: pointer; text-align: left }
+button:focus-visible { outline: 2px solid #714917; outline-offset: 3px }
+section.player { border-top: 1px solid #ada89c; margin-top: 2rem; padding-top: 1rem }
+audio { width: 100%; margin-top: .5rem } #passage { min-height: 3em }
+</style>
+</head>
+<body><main>
+<h1>The Apricot Line</h1>
+<p class="intro">June left a recipe card and a blue railway ticket. Listen to the fictional family archive performed by a synthetic voice.</p>
+<div class="keepsakes">
+<article><h2>The recipe card</h2><button data-key="jar">The batch that wouldn’t set</button><button data-key="saucer">June’s cold saucer trick</button></article>
+<article class="ticket"><h2>The blue ticket</h2><button data-key="ticket">One stop to say goodbye</button><button data-key="message">Three words on the back</button></article>
+</div>
+<section class="player" aria-label="Audio player">
+<p id="passage" aria-live="polite">Listen to June introduce the two keepsakes.</p>
+<audio controls preload="metadata" src="audio/opening.wav"></audio>
+</section>
+</main>
+<script type="module">
+const player = document.querySelector('audio');
+const caption = document.querySelector('#passage');
+for (const button of document.querySelectorAll('button[data-key]')) {
+  button.addEventListener('click', async () => {
+    caption.textContent = button.closest('article').querySelector('h2').textContent + ' — ' + button.textContent;
+    player.src = 'audio/' + button.dataset.key + '.wav';
+    try { await player.play(); } catch { caption.textContent += ' Press Play to listen.'; }
+  });
+}
+</script>
+</body>
+</html>
