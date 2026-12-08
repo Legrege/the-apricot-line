@@ -7,7 +7,7 @@ export const memories = [
   {
     id: 'jar', source: 'Recipe card, front',
     text: "My first batch slid straight off the toast. I called it sunshine syrup and served it over ice cream. For the next batch I put a saucer in the freezer. Want my trick?",
-    examples: ['Open the jar', 'Tell me the jam story', 'What did you cook?', 'the apricot preserves', 'the recipe', 'Tell me about your failed batch'],
+    examples: ['Open the jar', 'Tell me the jam story', 'What did you cook?', 'the apricot preserves', 'the recipe', 'Tell me about your failed batch', 'Did your first jam batch come out well?', 'What happened to the homemade jam?', 'Was the apricot jam a success?'],
     next: 'saucer'
   },
   {
