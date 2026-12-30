@@ -60,3 +60,39 @@ test('signed webhook and relay handle barge-in, missing facts, keypad and prerec
   assert.match((await exchange({ type: 'prompt', last: true, voicePrompt: 'off topic' })).token, /didn't leave a memory/);
   assert.equal((await exchange({ type: 'dtmf', digit: '#' })).type, 'end');
 });
+
+for (const reason of ['five-minute deadline', 'keypad #']) {
+  test(reason + ' ends a call once and discards a pending answer', { timeout: 5000 }, async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const origin = 'https://line.example';
+    const authToken = 'local-test-fixture';
+    const started = Promise.withResolvers();
+    const pending = Promise.withResolvers();
+    const classify = () => { started.resolve(); return pending.promise; };
+    const server = await createLine({ origin, authToken, classify });
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    t.after(() => server.close());
+    const signature = twilio.getExpectedTwilioSignature(authToken, 'wss://line.example/relay', {});
+    const ws = new WebSocket('ws://127.0.0.1:' + server.address().port + '/relay', { headers: { 'X-Twilio-Signature': signature } });
+    t.after(() => ws.terminate());
+    const types = [];
+    ws.on('message', raw => types.push(JSON.parse(raw).type));
+    await once(ws, 'open');
+    ws.send(JSON.stringify({ type: 'setup' }));
+    await once(ws, 'message');
+    t.mock.timers.tick(299_999);
+    ws.send(JSON.stringify({ type: 'prompt', voicePrompt: 'slow lookup', last: true }));
+    await started.promise;
+    const ended = once(ws, 'message');
+    if (reason === 'keypad #') ws.send(JSON.stringify({ type: 'dtmf', digit: '#' }));
+    else t.mock.timers.tick(1);
+    await ended;
+    pending.resolve('jar');
+    t.mock.timers.tick(300_000);
+    ws.send(JSON.stringify({ type: 'setup' }));
+    ws.ping();
+    await once(ws, 'pong');
+    assert.deepEqual(types, ['text', 'end']);
+  });
+}

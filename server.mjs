@@ -44,9 +44,17 @@ export async function createLine({ origin, authToken, classify, audio = new Map(
     wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws));
   });
   wss.on('connection', ws => {
-    let active = false;
+    let state = 'waiting';
     let revision = 0;
     let lastId;
+    const deadline = setTimeout(endCall, 5 * 60_000);
+    ws.once('close', () => clearTimeout(deadline));
+    function endCall() {
+      clearTimeout(deadline);
+      state = 'ended';
+      revision++;
+      if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'end' }));
+    }
     function speak(answer) {
       const path = '/audio/' + answer.key + '.wav';
       const delivery = audio.has(path)
@@ -59,12 +67,12 @@ export async function createLine({ origin, authToken, classify, audio = new Map(
       let msg;
       try { msg = JSON.parse(raw); } catch { return ws.close(1007); }
       if (!msg || typeof msg !== 'object') return ws.close(1007);
-      if (msg.type === 'setup' && !active) {
-        active = true;
+      if (msg.type === 'setup' && state === 'waiting') {
+        state = 'active';
         speak({ key: 'opening', text: opening });
         return;
       }
-      if (!active) return;
+      if (state !== 'active') return;
       if (msg.type === 'interrupt') { revision++; return; }
       const digit = msg.type === 'dtmf' && { '1': 'jar', '2': 'ticket', '0': 'source', '#': 'end' }[msg.digit];
       if (!digit && !(msg.type === 'prompt' && msg.last === true && typeof msg.voicePrompt === 'string' && msg.voicePrompt.trim())) return;
@@ -73,11 +81,7 @@ export async function createLine({ origin, authToken, classify, audio = new Map(
       try { intent = digit || await classify(msg.voicePrompt); } catch { intent = 'unknown'; }
       if (turn !== revision || ws.readyState !== WebSocket.OPEN) return;
       const answer = reply(intent, lastId);
-      if (answer.end) {
-        active = false;
-        ws.send(JSON.stringify({ type: 'end' }));
-        return;
-      }
+      if (answer.end) return endCall();
       if (answer.id) lastId = answer.id;
       speak(answer);
     });
@@ -104,7 +108,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const audioDir = process.env.DEMO_SYNTHETIC_AUDIO_DIR || fileURLToPath(new URL('./docs/audio/', import.meta.url));
   const audio = await loadAudio(audioDir === 'stock' ? undefined : audioDir);
   const server = await createLine({ origin: process.env.PUBLIC_ORIGIN, authToken: process.env.TWILIO_AUTH_TOKEN, classify, audio });
-  server.listen(Number(process.env.PORT || 8080));
+  server.listen(Number(process.env.PORT || 8080), process.env.HOST || undefined);
   await once(server, 'listening');
   console.log('The Apricot Line is ready on port ' + server.address().port);
 }

@@ -18,7 +18,7 @@ export const memories = [
   {
     id: 'ticket', source: 'Blue railway ticket, reverse',
     text: "That ticket bought me one stop. My sister boarded for the coast, and I hadn't finished saying goodbye. So I jumped on after her in my floury apron. One stop was all the money in my pocket.",
-    examples: ['Open the blue ticket', 'tell me about the train', 'what happened at the station?', 'the railway journey', 'where did your sister go?', 'tell me about your apron'],
+    examples: ['Open the blue ticket', 'the ticket', 'tell me about the train', 'what happened at the station?', 'the railway journey', 'where did your sister go?', 'tell me about your apron'],
     next: 'message'
   },
   {
@@ -28,8 +28,8 @@ export const memories = [
   }
 ];
 export const intents = {
-  identity: ['are you a real person?', 'is this really my grandmother?', 'are you alive?', 'is this artificial intelligence?', 'who am I speaking to?'],
-  source: ['where did that story come from?', 'what is the source?', 'is that in the archive?', 'how do you know?', 'where is that written?'],
+  identity: ['are you a real person?', 'are you really June?', 'is this really my grandmother?', 'are you alive?', 'is this artificial intelligence?', 'who am I speaking to?'],
+  source: ['where did that story come from?', 'where did that memory come from?', 'what is the source?', 'is that in the archive?', 'how do you know?', 'where is that written?'],
   next: ['yes tell me more', 'go on', 'yes please', 'what happened next?', 'continue the story', 'sure', 'please do', 'okay'],
   repeat: ['say that again', 'repeat the last part', 'I missed that', 'can I hear it again?'],
   end: ['goodbye', 'please end the call', 'hang up now', 'bye for now'],

@@ -2,11 +2,15 @@
 
 A phone call to June, a fictional keeper of two family keepsakes. Ask about the jam that wouldn't set. Interrupt to ask about her train ticket. Ask where the answer came from.
 
+[Listen to the captioned audio preview](https://legrege.github.io/the-apricot-line/). Pick a story, switch to another and ask for its source. The preview plays the same clips as the phone line. Speech recognition and semantic matching run during phone calls only.
+
 ## Run the phone line
 
 Use Node.js 22 or newer and a persistent host with HTTPS and WebSocket upgrade support. Install the project with `npm ci`. Set `PUBLIC_ORIGIN` to the external HTTPS origin without a trailing slash and `TWILIO_AUTH_TOKEN` to the account's primary token in the hosting environment. Set `PORT` to the internal listening port (default 8080).
 
-Run `npm start`. On first startup the application downloads the quantized **all-MiniLM-L6-v2** encoder and embeds the archive's example questions. Allow outbound HTTPS to Hugging Face and persist `MODEL_CACHE` (default `.cache`). The readiness endpoint is `GET /health`. Configure a dedicated voice-enabled Twilio number to send incoming calls by HTTP POST to `PUBLIC_ORIGIN/voice`. Enable ConversationRelay in that account and complete its onboarding. Route both `/voice` and WebSocket upgrades for `/relay` to the same service.
+Run `npm start`. On first startup the application downloads the quantized **all-MiniLM-L6-v2** encoder and embeds the archive's example questions. Allow outbound HTTPS to Hugging Face and persist `MODEL_CACHE` (default `.cache`). The readiness endpoint is `GET /health`. Configure a dedicated voice-enabled Twilio number to send incoming calls by HTTP POST to `PUBLIC_ORIGIN/voice`. Enable ConversationRelay in that account and complete its onboarding. Route `/voice`, `/audio/*.wav` and WebSocket upgrades for `/relay` to the same service. Set `HOST=127.0.0.1` when the proxy runs on the same host.
+
+The demo requests that Twilio end each session after five minutes. This limits the length of one conversation. Set account usage alerts separately to track total spending.
 
 The competition performance uses the included fictional WAV files. June's lines were rendered with the neutral Chatterbox Multilingual voice. Each file corresponds to one passage key in `archive.mjs` and is served to Twilio from a public URL. Set `DEMO_SYNTHETIC_AUDIO_DIR=stock` to use Twilio's stock voice, or point the variable at another complete directory of cleared demonstration audio. [Chatterbox model card](https://huggingface.co/ResembleAI/chatterbox)
 

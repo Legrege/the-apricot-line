@@ -3,44 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Apricot Line · June's keepsakes</title>
+<title>The Apricot Line · June’s keepsakes</title>
+<meta name="description" content="One jar, one railway ticket and two stories from June’s fictional family archive. Listen to the synthetic voice from the phone project.">
+<meta property="og:image" content="https://legrege.github.io/the-apricot-line/cover.png">
 <style>
-* { box-sizing: border-box }
-body { margin: 0; background: #f6f1e7; color: #24281e; font: 1.05rem/1.5 "Segoe UI", sans-serif }
-main { max-width: 760px; margin: auto; padding: clamp(24px, 6vw, 65px) 24px }
-h1,h2 { font-family: "Baskervville", Georgia, serif; font-weight: normal; line-height: 1.06 }
-h1 { font-size: clamp(3.2rem, 9vw, 6.4rem); margin: 0 0 .2em; letter-spacing: -.05em }
-h2 { font-size: 2rem; margin: 0 0 15px }
-.intro { max-width: 47ch; margin: 1rem 0 2.2rem }
-.keepsakes { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 18px }
-article { padding: 25px; border: 1px solid #b99070; border-radius: 4px; background: #f4e3c9 }
-article.ticket { border-color: #8393a5; background: #dce5eb }
-button { display: block; font: inherit; margin: 7px 0; padding: 6px 0; color: #283428; text-decoration: underline; border: 0; background: none; cursor: pointer; text-align: left }
-button:focus-visible { outline: 2px solid #714917; outline-offset: 3px }
-section.player { border-top: 1px solid #ada89c; margin-top: 2rem; padding-top: 1rem }
-audio { width: 100%; margin-top: .5rem } #passage { min-height: 3em }
+*{box-sizing:border-box}
+:root{--ink:#103626;--paper:#fcf5e6;--rust:#a43c0b}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
+main{width:min(1120px,91vw);margin:0 auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid #15362666}
+.label,header{font:bold .77rem/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em}
+a{color:inherit;text-underline-offset:4px}
+.spread{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(28px,5vw,76px);margin:clamp(30px,5vw,68px) 0}
+h1,h2,p,blockquote{margin:0}
+h1 img{display:block;width:100%;height:auto;border-radius:4px}
+.intro{margin:22px 0 0;max-width:48ch;font:1.23rem/1.45 Georgia,serif}
+h2{font:normal clamp(2.2rem,4vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin-bottom:16px}
+blockquote{font:italic 1.27rem/1.42 Georgia,serif;margin:14px 0 16px;min-height:7.1em}
+button{color:inherit;cursor:pointer;background:none;border:0;text-align:left;padding:0;font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+article{padding:17px 18px;background:#ffe0b6;border-radius:4px}
+article+article{background:#d6e5e6}
+article button{display:block;min-height:46px;width:100%;line-height:1.24;padding:10px 0;border-top:1px solid #15362640}
+article .label{margin:0 0 12px}
+button[aria-current=true]{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.extra{display:flex;gap:7px 18px;flex-wrap:wrap}
+.extra button{padding:6px 0;font-size:.94rem;text-decoration:underline;text-underline-offset:4px}
+.extra button:hover{color:var(--rust)}
+audio{display:block;width:100%;border-radius:30px;background:#f1f3f4}
+.row{color:var(--rust)}
+.row button{font-size:.87rem;text-decoration:underline}
+footer{border-top:1px solid #15362666;border-bottom:none;font-size:.87rem}
+@media(max-width:820px){
+ main{max-width:560px}.spread{grid-template-columns:1fr;gap:24px;margin:22px 0}
+ h1 img{max-width:365px;margin:auto}.intro{font-size:1.08rem;margin-top:16px}
+ header{font-size:.68rem}header,footer{padding:16px 0}
+ h2{display:none}blockquote{font-size:1.13rem;min-height:0}
+ article{padding:14px 12px}.items{gap:9px}footer{align-items:flex-start;flex-wrap:wrap}
+}
 </style>
 </head>
 <body><main>
-<h1>The Apricot Line</h1>
-<p class="intro">June left a recipe card and a blue railway ticket. Listen to the fictional family archive performed by a synthetic voice.</p>
-<div class="keepsakes">
-<article><h2>The recipe card</h2><button data-key="jar">The batch that wouldn’t set</button><button data-key="saucer">June’s cold saucer trick</button></article>
-<article class="ticket"><h2>The blue ticket</h2><button data-key="ticket">One stop to say goodbye</button><button data-key="message">Three words on the back</button></article>
-</div>
-<section class="player" aria-label="Audio player">
-<p id="passage" aria-live="polite">Listen to June introduce the two keepsakes.</p>
-<audio controls preload="metadata" src="audio/opening.wav"></audio>
+<header><span>June’s family archive</span><span>Audio preview</span></header>
+<div class="spread">
+<section>
+<h1><img src="cover.png" width="1536" height="1024" alt="The Apricot Line"></h1>
+<p class="intro">A recipe card and a blue ticket are all June left behind. Pick a question to hear her answer. Choose another while she’s talking to switch stories.</p>
 </section>
+<section aria-label="Listen to June">
+<h2>Ask June</h2>
+<div class="row"><span id="track" class="label">Opening</span><button data-key="opening">Start over</button></div>
+<blockquote id="passage" aria-live="polite">Press play to hear June introduce the archive.</blockquote>
+<audio controls preload="metadata" aria-label="June’s synthetic voice" src="audio/opening.wav"></audio>
+<div class="items">
+<article><p class="label">01 / Recipe card</p>
+<button data-key="jar">How was the jam?</button>
+<button data-key="saucer">What’s your trick?</button></article>
+<article><p class="label">02 / Blue ticket</p>
+<button data-key="ticket">Why just one stop?</button>
+<button data-key="message">What did you write?</button></article>
+</div>
+<div class="extra">
+<button data-key="source">Where did that come from?</button>
+<button data-key="unknown">Your wedding?</button>
+<button data-key="identity">Are you really June?</button>
+</div>
+<p role="status"></p>
+</section>
+</div>
+<footer><span>Fictional stories performed by a synthetic voice. This preview plays recorded clips.</span>
+<a href="https://github.com/Legrege/the-apricot-line">Project on GitHub ↗</a></footer>
 </main>
 <script type="module">
-const player = document.querySelector('audio');
-const caption = document.querySelector('#passage');
+const audio = document.querySelector('audio');
+const passage = document.querySelector('#passage');
+const track = document.querySelector('#track');
+const status = document.querySelector('[role=status]');
+const titles = { opening:'Opening', jar:'Recipe card · Front', saucer:'Recipe card · Margin', ticket:'Blue ticket · Reverse', message:'Blue ticket · Handwriting', source:'Archive source', unknown:'Missing memory', identity:'About June' };
+let lastMemory = '', current = 'opening', turn = 0;
+const captions = fetch('captions.json').then(r=>r.json()).catch(()=>({}));
+async function showCaption() {
+  const text = (await captions)[current];
+  passage.textContent = text ? '“' + text + '”' : 'Transcript unavailable. Press play to listen.';
+}
+showCaption();
+audio.addEventListener('error',()=>{ status.textContent='Audio could not load. Select a question to try again.' });
 for (const button of document.querySelectorAll('button[data-key]')) {
   button.addEventListener('click', async () => {
-    caption.textContent = button.closest('article').querySelector('h2').textContent + ' — ' + button.textContent;
-    player.src = 'audio/' + button.dataset.key + '.wav';
-    try { await player.play(); } catch { caption.textContent += ' Press Play to listen.'; }
+    const id = ++turn;
+    const key = button.dataset.key;
+    if (key === 'opening') lastMemory = '';
+    if (button.closest('article')) lastMemory = key;
+    current = key === 'source' && lastMemory ? 'source-' + lastMemory : key;
+    document.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    button.setAttribute('aria-current','true');
+    status.textContent = '';
+    track.textContent = titles[key];
+    showCaption();
+    audio.src = 'audio/' + current + '.wav';
+    try { await audio.play() } catch { if (turn === id) status.textContent = 'Press play to listen.' }
   });
 }
 </script>
