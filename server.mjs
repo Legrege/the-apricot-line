@@ -8,7 +8,8 @@ import { opening, passages, reply } from './archive.mjs';
 
 export async function createLine({ origin, authToken, classify, audio = new Map() }) {
   const base = new URL(origin);
-  if (base.protocol !== 'https:' || base.origin !== origin || !authToken) throw new Error('Set PUBLIC_ORIGIN to an HTTPS origin and supply TWILIO_AUTH_TOKEN.');
+  const prefix = origin.slice(base.origin.length);
+  if (base.protocol !== 'https:' || !origin.startsWith(base.origin) || !/^(?:\/[a-zA-Z0-9_-]+)*$/.test(prefix) || !authToken) throw new Error('Set PUBLIC_ORIGIN to a public HTTPS base URL and supply TWILIO_AUTH_TOKEN.');
   const relayUrl = origin.replace(/^https:/, 'wss:') + '/relay';
   const wss = new WebSocketServer({ noServer: true, maxPayload: 16 * 1024 });
   const server = http.createServer(async (req, res) => {

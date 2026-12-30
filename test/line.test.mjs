@@ -6,6 +6,21 @@ import { WebSocket } from 'ws';
 import { createLine } from '../server.mjs';
 import { memories, opening, passages, reply } from '../archive.mjs';
 
+test('a proxy prefix is part of the webhook signature and relay URL', async t => {
+  const origin = 'https://line.example/voice-demo';
+  const authToken = 'local-test-fixture';
+  const server = await createLine({ origin, authToken });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => server.close());
+  const form = { CallSid: 'CAfixture' };
+  const sig = twilio.getExpectedTwilioSignature(authToken, origin + '/voice', form);
+  const res = await fetch('http://127.0.0.1:' + server.address().port + '/voice', {
+    method: 'POST', headers: { 'X-Twilio-Signature': sig }, body: new URLSearchParams(form)
+  });
+  assert.match(await res.text(), /wss:\/\/line.example\/voice-demo\/relay/);
+});
+
 test('every passage is unique and follow-ups keep the source of the last memory', () => {
   const keys = passages().map(p => p.key);
   assert.equal(new Set(keys).size, keys.length);

@@ -6,7 +6,7 @@ A phone call to June, a fictional keeper of two family keepsakes. Ask about the 
 
 ## Run the phone line
 
-Use Node.js 22 or newer and a persistent host with HTTPS and WebSocket upgrade support. Install the project with `npm ci`. Set `PUBLIC_ORIGIN` to the external HTTPS origin without a trailing slash and `TWILIO_AUTH_TOKEN` to the account's primary token in the hosting environment. Set `PORT` to the internal listening port (default 8080).
+Use Node.js 22 or newer and a persistent host with HTTPS and WebSocket upgrade support. Install the project with `npm ci`. Set `PUBLIC_ORIGIN` to the external HTTPS base URL without a trailing slash and `TWILIO_AUTH_TOKEN` to the account's primary token in the hosting environment. If the base URL includes a path prefix, strip it in the reverse proxy for both HTTP and WebSocket traffic. Set `PORT` to the internal listening port (default 8080).
 
 Run `npm start`. On first startup the application downloads the quantized **all-MiniLM-L6-v2** encoder and embeds the archive's example questions. Allow outbound HTTPS to Hugging Face and persist `MODEL_CACHE` (default `.cache`). The readiness endpoint is `GET /health`. Configure a dedicated voice-enabled Twilio number to send incoming calls by HTTP POST to `PUBLIC_ORIGIN/voice`. Enable ConversationRelay in that account and complete its onboarding. Route `/voice`, `/audio/*.wav` and WebSocket upgrades for `/relay` to the same service. Set `HOST=127.0.0.1` when the proxy runs on the same host.
 
